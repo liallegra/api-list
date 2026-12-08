@@ -2,616 +2,460 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>api站点合集</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>API 站点合集</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2387c8ff'/%3E%3Cstop offset='1' stop-color='%23ff9ed6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cpath d='M32 44c-8-5-14-10-14-17a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 7-6 12-14 17z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+:root {
+  --theme-color: #5a8bbd;
+  --theme-rgb: 90, 139, 189;
+  --bg-main: #e6f2f9;
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --text-main: #2a3f54;
+  --text-desc: #6c8298;
+  --radius-pill: 50px;
+  --radius-card: 20px;
+  --shadow-soft: 0 4px 15px rgba(90, 139, 189, 0.08);
 }
-html{-webkit-text-size-adjust:100%;}
-body{
-  min-height:100vh;
-  background: linear-gradient(180deg,#7fc0ff 0%,#ffc8e4 55%,#ffb4d8 100%);
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  background-image: linear-gradient(135deg, #e6f2f9 0%, #d0e6f5 50%, #e6f0f9 100%);
   background-attachment: fixed;
-  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  padding:34px 16px 44px;
-  color:#333;
-  position:relative;
-  overflow-x:hidden;
-}
-/* 装饰光斑层 */
-.deco{position:fixed;border-radius:50%;filter:blur(40px);opacity:.5;z-index:0;pointer-events:none;}
-.deco.d1{width:220px;height:220px;background:#8fd0ff;top:-60px;left:-70px;}
-.deco.d2{width:260px;height:260px;background:#ffb7dd;top:38%;right:-90px;}
-.deco.d3{width:200px;height:200px;background:#ffe0a8;bottom:-70px;left:10%;}
-.content{position:relative;z-index:1;max-width:560px;margin:0 auto;}
-
-.header{
-  text-align:center;
-  margin-bottom:34px;
-}
-.avatar-wrap{
-  width:118px;
-  height:118px;
-  margin:0 auto 14px;
-  border-radius:50%;
-  padding:4px;
-  background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.35));
-  box-shadow:0 8px 26px rgba(120,80,160,.22);
-}
-.avatar{
-  width:100%;
-  height:100%;
-  border-radius:50%;
-  object-fit:cover;
-  display:block;
-}
-h1{
-  font-size:34px;
-  color:#fff;
-  text-shadow:0 2px 8px rgba(80,60,140,.28);
-  margin-bottom:6px;
-  letter-spacing:2px;
-}
-.desc{
-  color:#fff;
-  font-size:16px;
-  opacity:.94;
-  text-shadow:0 1px 4px rgba(80,60,140,.18);
-}
-.stats{
-  margin-top:12px;
-  display:inline-flex;
-  gap:10px;
-  align-items:center;
-  background:rgba(255,255,255,.22);
-  border:1px solid rgba(255,255,255,.4);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
-  border-radius:999px;
-  padding:6px 14px;
-  font-size:12px;
-  color:#fff;
-  opacity:.92;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif;
+  color: var(--text-main);
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
 }
 
-/* ================= 搜索框 ================= */
-.search-container{
-  width:100%;
-  margin-bottom:14px;
-}
-.search-box{
-  width:100%;
-  padding:12px 20px;
-  border-radius:999px;
-  border:1.5px solid rgba(255,255,255,.6);
-  background:rgba(255,255,255,.25);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
-  color:#333;
-  font-size:14px;
-  outline:none;
-  box-shadow:0 4px 12px rgba(120,80,160,.08);
-  transition:all .3s ease;
-}
-.search-box::placeholder{color:#666;}
-.search-box:focus{
-  background:rgba(255,255,255,.5);
-  border-color:rgba(255,255,255,.9);
-}
-.search-tip{
-  display:none;
-  text-align:center;
-  color:#fff;
-  font-size:13px;
-  margin-top:10px;
-  text-shadow:0 1px 3px rgba(80,60,140,.25);
+/* 背景光斑 */
+.bg-orb { position: fixed; border-radius: 50%; filter: blur(60px); z-index: 0; pointer-events: none; opacity: 0.6; }
+.orb-1 { width: 300px; height: 300px; background: #b8d8f0; top: -50px; left: -80px; }
+.orb-2 { width: 350px; height: 350px; background: #e6d6ef; bottom: 10%; right: -100px; }
+.orb-3 { width: 250px; height: 250px; background: #c4ebf0; top: 40%; left: 10%; }
+
+.app-container {
+  width: 100%; max-width: 500px; position: relative; z-index: 1;
+  padding: 20px 16px 60px; display: flex; flex-direction: column; gap: 16px;
 }
 
-/* ================= 公告栏 ================= */
-.announcement-wrapper{
-  width:100%;
-  margin-bottom:18px;
-}
-.announcement-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:14px 22px;
-  background:rgba(255,255,255,.4);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
-  border:1.5px solid rgba(255,255,255,.6);
-  border-radius:999px;
-  cursor:pointer;
-  font-weight:600;
-  font-size:15px;
-  color:#333;
-  box-shadow:0 4px 12px rgba(120,80,160,.08);
-  transition:all .3s ease;
-  user-select:none;
-}
-.announcement-title:hover{background:rgba(255,255,255,.6);}
-.announcement-title .arrow{
-  font-size:14px;
-  transition:transform .3s;
-}
-.announcement-title.active .arrow{transform:rotate(180deg);}
-.announcement-content{
-  display:none;
-  margin-top:10px;
-  padding:15px 20px;
-  background:rgba(255,255,255,.3);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
-  border:1.5px solid rgba(255,255,255,.5);
-  border-radius:20px;
-  font-size:13px;
-  line-height:1.7;
-  color:#333;
-  box-shadow:0 4px 12px rgba(120,80,160,.08);
-}
-.announcement-content.show{
-  display:block;
-  animation:fadeInDown .3s ease forwards;
+/* 通用毛玻璃面板 */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius-card);
 }
 
-details{
-  background:rgba(255,255,255,.32);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
-  border-radius:22px;
-  margin-bottom:16px;
-  overflow:hidden;
-  border:1px solid rgba(255,255,255,.45);
-  box-shadow:0 6px 20px rgba(120,80,160,.12);
+/* 头部与公告 */
+.header-panel { display: flex; align-items: center; gap: 15px; padding: 16px 20px; cursor: pointer; }
+.avatar { width: 50px; height: 50px; border-radius: 50%; overflow: hidden; border: 2px solid #fff; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.05); background: #e6f2f9; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.header-info { flex-grow: 1; }
+.header-info h1 { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 6px; margin-bottom: 4px; color: #222; }
+.header-info h1::before, .header-info h1::after { content: ''; display: inline-block; width: 16px; height: 6px; background: var(--theme-color); border-radius: 3px; opacity: 0.6; }
+.header-info h1::before { transform: rotate(-15deg); }
+.header-info h1::after { transform: rotate(15deg); }
+.header-info p { font-size: 12px; color: var(--text-desc); display: flex; justify-content: space-between; align-items: center; }
+.arrow-icon { font-size: 10px; transition: transform 0.3s; color: #333;}
+
+.notice-section { display: none; flex-direction: column; gap: 12px; animation: fadeInDown 0.3s ease; }
+.notice-section.show { display: flex; }
+.notice-card { padding: 16px 20px; font-size: 13px; line-height: 1.6; color: var(--text-main); }
+.notice-card b { color: var(--theme-color); }
+
+/* 搜索框 */
+.search-wrapper { width: 100%; margin-bottom: 4px; }
+.search-input {
+  width: 100%; padding: 14px 20px; font-size: 14px; color: var(--text-main);
+  background: rgba(255, 255, 255, 0.8); border: 1.5px solid transparent;
+  border-radius: var(--radius-pill); outline: none; box-shadow: var(--shadow-soft);
+  transition: all 0.3s;
 }
-summary{
-  padding:18px 22px;
-  font-size:21px;
-  font-weight:600;
-  color:#fff;
-  cursor:pointer;
-  list-style:none;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  user-select:none;
-  text-shadow:0 1px 4px rgba(80,60,140,.2);
+.search-input:focus { border-color: rgba(var(--theme-rgb), 0.4); background: #fff; }
+.search-input::placeholder { color: #9ab2c8; }
+
+/* 顶部横向分类导航 */
+.nav-scroll {
+  display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
 }
-summary::-webkit-details-marker{display:none;}
-summary .badge{
-  font-size:12px;
-  font-weight:500;
-  background:rgba(255,255,255,.35);
-  border-radius:999px;
-  padding:3px 10px;
-  text-shadow:none;
+.nav-scroll::-webkit-scrollbar { display: none; }
+.nav-item {
+  padding: 10px 22px; font-size: 14px; font-weight: 600; color: var(--text-main);
+  background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-pill); white-space: nowrap; cursor: pointer;
+  transition: all 0.2s; box-shadow: 0 2px 8px rgba(90, 139, 189, 0.05);
 }
-summary::after{
-  content:"⌃";
-  font-size:24px;
-  font-weight:400;
-  transition:transform .25s ease;
-}
-details[open] summary::after{transform:rotate(180deg);}
-.item-wrap{
-  padding:0 14px 16px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-.site-card{
-  background:rgba(255,255,255,.52);
-  border-radius:18px;
-  padding:13px 15px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  border:1px solid rgba(255,255,255,.6);
-  transition:transform .15s ease, background .15s ease;
-}
-.site-card:active{transform:scale(.98);}
-.icon{
-  font-size:26px;
-  width:38px;
-  text-align:center;
-  flex-shrink:0;
-}
-.site-info{
-  flex:1;
-  min-width:0;
-}
-.site-card a{text-decoration:none;display:block;}
-.site-name{
-  font-size:17px;
-  font-weight:600;
-  color:#222;
-  display:block;
-  margin-bottom:3px;
-  line-height:1.3;
-}
-.site-link{
-  font-size:11px;
-  color:#7a6a8c;
-  word-break:break-all;
-  line-height:1.4;
-  display:block;
+.nav-item.active {
+  background: var(--theme-color); color: #fff; border-color: var(--theme-color);
+  box-shadow: 0 4px 12px rgba(var(--theme-rgb), 0.3);
 }
 
-@keyframes fadeInDown{
-  from{opacity:0;transform:translateY(-10px);}
-  to{opacity:1;transform:translateY(0);}
+/* 列表容器 */
+#content-container { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+
+/* 站点卡片 */
+.site-card {
+  display: flex; align-items: center; padding: 14px 18px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6));
+  border: 1.5px solid #fff; border-radius: var(--radius-card);
+  text-decoration: none; color: inherit; box-shadow: 0 4px 15px rgba(90, 139, 189, 0.06);
+  transition: all 0.2s;
+}
+.site-card:active { transform: scale(0.98); }
+
+.icon-wrap {
+  width: 46px; height: 46px; background: rgba(255,255,255,0.9); border-radius: 50%;
+  display: flex; justify-content: center; align-items: center; font-size: 22px;
+  border: 1px solid rgba(0,0,0,0.03); flex-shrink: 0; margin-right: 14px;
+}
+.site-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.site-name { font-size: 16px; font-weight: 700; color: var(--theme-color); display: flex; align-items: center; gap: 4px; }
+.site-name::after { content: '↗'; font-size: 12px; opacity: 0.7; font-weight: normal; }
+.site-desc { font-size: 13px; color: var(--text-desc); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.heart-icon {
+  width: 24px; height: 24px; flex-shrink: 0; margin-left: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b0c4d6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'%3E%3C/path%3E%3C/svg%3E");
+  background-size: contain; background-repeat: no-repeat;
 }
 
-@media (prefers-reduced-motion: reduce){
-  summary::after{transition:none;}
-  .site-card:active{transform:none;}
-  .announcement-content.show{animation:none;}
-}
+/* 搜索提示 */
+.search-tip { text-align: center; font-size: 13px; color: var(--text-desc); padding: 20px; display: none; }
+
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 </style>
 </head>
 <body>
-<div class="deco d1" aria-hidden="true"></div>
-<div class="deco d2" aria-hidden="true"></div>
-<div class="deco d3" aria-hidden="true"></div>
 
-<div class="content">
-  <div class="header">
-    <div class="avatar-wrap">
-      <img class="avatar" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PEL3boLtMoIAs6xBBcqcKFANnIe" alt="头像">
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-orb orb-3"></div>
+
+<div class="app-container">
+  <!-- 头部与公告切换 -->
+  <div class="header-panel glass-panel" onclick="toggleNotice()">
+    <div class="avatar">
+      <!-- 这里直接内置了一个 SVG 动漫猫咪头像，不需要外链图片 -->
+      <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Cdefs%3E%3ClinearGradient%20id='bg'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23e6f2f9'/%3E%3Cstop%20offset='1'%20stop-color='%23b8d8f0'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='fur'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23ffffff'/%3E%3Cstop%20offset='1'%20stop-color='%23eef4f9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx='50'%20cy='50'%20r='50'%20fill='url(%23bg)'/%3E%3Cpath%20d='M25,40%20L30,15%20L45,30%20Z'%20fill='url(%23fur)'%20stroke='%23d0e6f5'%20stroke-width='2'%20stroke-linejoin='round'/%3E%3Cpath%20d='M30,35%20L32,22%20L40,30%20Z'%20fill='%23ffb7c5'/%3E%3Cpath%20d='M75,40%20L70,15%20L55,30%20Z'%20fill='url(%23fur)'%20stroke='%23d0e6f5'%20stroke-width='2'%20stroke-linejoin='round'/%3E%3Cpath%20d='M70,35%20L68,22%20L60,30%20Z'%20fill='%23ffb7c5'/%3E%3Cellipse%20cx='50'%20cy='55'%20rx='32'%20ry='26'%20fill='url(%23fur)'%20stroke='%23d0e6f5'%20stroke-width='2'/%3E%3Cellipse%20cx='35'%20cy='52'%20rx='8'%20ry='11'%20fill='%234a7ab5'/%3E%3Cellipse%20cx='65'%20cy='52'%20rx='8'%20ry='11'%20fill='%234a7ab5'/%3E%3Cellipse%20cx='35'%20cy='54'%20rx='4'%20ry='7'%20fill='%232a3f54'/%3E%3Cellipse%20cx='65'%20cy='54'%20rx='4'%20ry='7'%20fill='%232a3f54'/%3E%3Ccircle%20cx='38'%20cy='48'%20r='3'%20fill='%23ffffff'/%3E%3Ccircle%20cx='33'%20cy='56'%20r='1.5'%20fill='%23ffffff'/%3E%3Ccircle%20cx='68'%20cy='48'%20r='3'%20fill='%23ffffff'/%3E%3Ccircle%20cx='63'%20cy='56'%20r='1.5'%20fill='%23ffffff'/%3E%3Cellipse%20cx='25'%20cy='62'%20rx='6'%20ry='4'%20fill='%23ffb7c5'%20opacity='0.6'/%3E%3Cellipse%20cx='75'%20cy='62'%20rx='6'%20ry='4'%20fill='%23ffb7c5'%20opacity='0.6'/%3E%3Cpath%20d='M48,60%20L52,60%20L50,63%20Z'%20fill='%23ffb7c5'/%3E%3Cpath%20d='M45,65%20Q50,70%2050,63%20Q50,70%2055,65'%20fill='none'%20stroke='%232a3f54'%20stroke-width='1.5'%20stroke-linecap='round'/%3E%3Cpath%20d='M20,55%20L10,53%20M20,60%20L10,60%20M80,55%20L90,53%20M80,60%20L90,60'%20fill='none'%20stroke='%23d0e6f5'%20stroke-width='1.5'%20stroke-linecap='round'/%3E%3Cpath%20d='M42,25%20Q35,15%2045,20%20Q40,25%2042,25%20Z'%20fill='%23ff7ba9'/%3E%3Cpath%20d='M45,25%20Q55,15%2055,20%20Q50,25%2045,25%20Z'%20fill='%23ff7ba9'/%3E%3Ccircle%20cx='45'%20cy='22'%20r='3'%20fill='%23ff4a8a'/%3E%3C/svg%3E" alt="动漫猫咪头像" id="avatarImg">
     </div>
-    <h1>api站点合集</h1>
-    <div class="desc">各种站点持续更新中～</div>
-    <div class="stats"><span id="statAll">0</span> 个站点 · 持续收录</div>
-  </div>
-
-  <!-- 搜索栏 -->
-  <div class="search-container">
-    <input type="text" id="searchInput" class="search-box" placeholder="🔍 搜索站点名称或链接...">
-    <div class="search-tip" id="searchTip">没有找到匹配的站点~</div>
-  </div>
-
-  <!-- 公告栏 -->
-  <div class="announcement-wrapper">
-    <div class="announcement-title" id="announcementBtn">
-      <span>📢 站点公告</span>
-      <span class="arrow">▼</span>
-    </div>
-    <div class="announcement-content" id="announcementContent">
-      欢迎来到 API 站点合集！<br>
-      本页面所有内容均来自本人收集，试吃或签到有可能不准确，以实际情况为准。<br>
-      如有问题或需要更新链接，请联系本人。
+    <div class="header-info">
+      <h1>api合集</h1>
+      <p>点击展开 / 收起公告板 <span class="arrow-icon" id="noticeArrow">▼</span></p>
     </div>
   </div>
 
-  <details class="group" open>
-    <summary>无门槛签到<span class="badge" id="badgeNo">0</span></summary>
-    <div class="item-wrap" id="listNoGate"></div>
-  </details>
+  <div class="notice-section" id="noticeSection">
+    <div class="notice-card glass-panel">
+      📢 <b>欢迎来到 API 站点合集！</b><br>
+      本页面所有内容均来自个人收集，试吃或签到规则可能存在变动，请以实际情况为准。<br>
+      如有问题或需要更新链接，请随时联系本人。
+    </div>
+  </div>
 
-  <details class="group">
-    <summary>有门槛签到<span class="badge" id="badgeGate">0</span></summary>
-    <div class="item-wrap" id="listGate"></div>
-  </details>
+  <!-- 搜索框 -->
+  <div class="search-wrapper">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜索站点名称或简介...">
+  </div>
 
-  <details class="group">
-    <summary>需要前日调用签到<span class="badge" id="badgePrev">0</span></summary>
-    <div class="item-wrap" id="listPrev"></div>
-  </details>
+  <!-- 顶部横向分类导航 -->
+  <div class="nav-scroll" id="navScroll">
+    <div class="nav-item active" data-category="all">全部</div>
+    <div class="nav-item" data-category="no-gate">无门槛签到</div>
+    <div class="nav-item" data-category="gate">有门槛签到</div>
+    <div class="nav-item" data-category="prev">前日调用签到</div>
+    <div class="nav-item" data-category="closed">暂时关签到</div>
+    <div class="nav-item" data-category="image">专门生图</div>
+    <div class="nav-item" data-category="no-sign">不可签到</div>
+  </div>
 
-  <details class="group">
-    <summary>暂时关签到<span class="badge" id="badgeClosed">0</span></summary>
-    <div class="item-wrap" id="listClosed"></div>
-  </details>
+  <div id="searchTip" class="search-tip">没有找到匹配的站点~</div>
 
-  <details class="group">
-    <summary>专门生图的api站<span class="badge" id="badgeImage">0</span></summary>
-    <div class="item-wrap" id="listImage"></div>
-  </details>
+  <!-- 列表容器 -->
+  <div id="content-container"></div>
 
-  <details class="group">
-    <summary>api不可签到站子合集<span class="badge" id="badgeNoSign">0</span></summary>
-    <div class="item-wrap" id="listNoSign"></div>
-  </details>
 </div>
 
 <script>
-// ===== 站点数据 =====
-var NO_GATE = [
-["🐱","狸猫(签到：0.01-0.1)","https://limao-api.com/sign-up?aff=YiSM"],
-["🐶","萨摩耶耶(进群签到)","https://samoyeye.com/sign-up?aff=Yzn3"],
-["🍚","大米饭","https://damifan.xyz/sign-up?aff=us58"],
-["🥥","银杏","https://open.taikoapi.com/sign-up?aff=xyiK"],
-["🍵","茉莉冰茶(0.01-0.1)","https://www.molytea.ccwu.cc/sign-up?aff=Png8"],
-["💭","聚梦(签到：0.01-0.1)","https://api.jumengai.net/sign-up?aff=Dvsn"],
-["🍰","舒芙蕾(签到：0.01-0.1)","https://shufulei.net/register?aff=NU9u"],
-["🥤","橘子汽水(签到：0.01-0.1)","https://juziqishui.net/register?aff=DlSo"],
-["☁️","织云(签到1-20，充值1/100)","https://zhiyunapi.cc/register?aff=JODc"],
-["🍪","ksir(额度小于1可签到)","https://ksir.fun/sign-up?aff=aE6N"],
-["🍡","lane(签到：0.01-0.4)","https://laneai.dev/i/1d952553"],
-["🌱","新希望(签到：0.01-0.1)","https://www.xinxiwang.org/pdcxg"],
-["🍮","piu酱(签到：1)","https://piu.cafe/sign-up?aff=z1Mx"],
-["🍗","大肘子(签到：0.01-0.1)","https://api.dzzi.ai/register?aff=Th5Z"],
-["🍥","棉花(签到：0.001-0.1)","https://api.cottonapi.cloud/sign-up?aff=4K0D"],
-["🍟","薯条(签到：0.015)","https://leepdszz.top/sign-up?aff=GvmZ"],
-["🐚","回声(签到：0.01-0.02)","https://echoapi.net/sign-up?aff=oWuv"],
-["🍔","大胃王(签到：0.01-0.1)","https://bigeater.art/sign-up?aff=0t0U"],
-["✨","XEM(签到：0.01)","https://ai.xem8k5.top/register?aff=UvzU"],
-["🌙","缘起(签到为白银代币：8-42)","https://origin.nemodesk.top/sign-up?aff=Mvos"],
-["🍬","taicu(签到：0.01-0.1)","https://taicu.vip/register?aff=r73q"],
-["🪨","石头(签到：0.01-0.1)","https://stoneai.fun/sign-up?aff=Skci"],
-["⛄","润航算力(签到：0.01-0.2)","https://raivip.com/register?aff=3itw"],
-["🐻","幸运熊(签到：0.01-0.3)","https://lucky-bear.asia/sign-up?aff=07Q8"],
-["🈷️","悦阁","https://cn.yuego.top/sign-up?aff=wIA2"],
-["🍌","bunana","https://bananacode.online/sign-up?aff=SEd1"],
-["🎮","rplay","https://rplay.cc/register?aff=C28q"],
-["🔥","遂人","https://api.haokun.cc/register?aff=HvZ1"],
-["🎨","赛艺","https://open.selart.cc/register?aff=DCSQ"],
-["🔑","灵钥","https://ai.qqqpppl.dpdns.org/register?aff=ODzQ"],
-["➡️","向量","https://api.relayrouter.ai/register?aff=K01v"],
-["🍩","mn","https://www.mnapi.com/register?aff=Z0Ej"],
-["🍃","清风","https://sllt.uk/register?aff=1HNR"],
-["📖","learn","https://free.learn-ai.top/register?aff=xb8l"],
-["💬","TX","https://ai.txcxgzs.com/register?aff=qj2l"],
-["🌌","北执","https://beizhi.sylu.cc/sign-up?aff=GbgS"],
-["♾️","无限","https://infai.cc/register?aff=XgKX"],
-["🤖","jarvis","https://ai.ctacy.cc/register?aff=5Yqh"],
-["💡","思索","https://newapi.sisuo.de/register?aff=NnFf"],
-["🏛️","柏拉图","https://api.bltcy.ai/register?aff=33SZ125032"],
-["🪄","sp","https://spritnest.com/register?aff=r2GB"],
-["🐾","可萌","https://api456.me/register?aff=GBW0"],
-["🌀","sis","https://api.sisyphusx.com/register?aff=8qXr"],
-["🍃","清风","https://api.celestiai.xyz/register?aff=XgAn"],
-["💎","DGB","https://freeapi.dgbmc.top/register?aff=bsbV"],
-["⭐","北极星","https://api.beibeiai.top/register?aff=da63"],
-["🎂","52","https://52mx.net/register?aff=oI93"],
-["🦸","super","https://superapi.buzz/register?aff=DWyu"],
-["🪶","天絮","https://chat-api4.087654.xyz/register?aff=EM2P"],
-["🏯","烟神殿","https://yansd666.com/register?aff=05wC"],
-["💰","钱多多","https://api2.aigcbest.top/register?aff=RmHS"],
-["🧩","简易","https://jeniya.top/register?aff=ULAe"],
-["👾","GUYS","https://www.guyscode.com/sign-up?aff=SoPg"],
-["💻","codzen","https://llm-gateway.linkmnt.com/sign-up?aff=Badq"],
-["🌸","nianhua","https://newapi.makelove.cloud/register?aff=X8Xn"],
-["🎯","choosec","https://api.choosec.cn/register?aff=JRd6"],
-["🐣","PIPI","https://cloudpipi.com/register?aff=ri97"],
-["🚪","Modelgate","https://modelgate.app/register?aff=zf6O"],
-["📜","词元枢阁","https://api.aisz.mom/sign-up?aff=5XfK"],
-["🔮","万象灵算","https://wxls.ccwu.cc/sign-up?aff=dp0X"],
-["🍙","shiki","http://156.238.251.242:3000/register?aff=5koB"],
-["🐟","哈吉鱼","https://api.qwecc.icu/register?aff=rpZc"],
-["🦊","狐狐","https://api3.neonfox.top/sign-up?aff=kZOh"],
-["🐈‍⬛","小黑","https://api.xiaoheiapi.com/register?aff=DB71"],
-["👑","GPT666","https://ai.gpt666claude.top/register?aff=84vX"],
-["🐉","dragon(签到：0.01-0.1)","https://api.dragonrajai.online/sign-up?aff=xJaJ"],
-["✨","星芽(按消费阶梯签到)","https://xingya.site/sign-up?aff=gklQ"],
-["💃","华尔兹","https://www.huaerzi.online/register?aff=9sEq"],
-["🖤","noir(签到：0.01-0.3)","https://noir.blacknoir.cn/sign-up?aff=KBRR"],
-["🍫","lmx","https://newapi.lmx-cn.top/sign-up?aff=PLXD"],
-["☔","润航","https://raivip.com/register?aff=3itw"],
-["🍭","gg27251","https://gg27251.xyz/sign-up?aff=YrQT"],
-["☀️","sun","https://newapi.chinahk.qzz.io/sign-up?aff=Q11C"],
-["🪐","Aether","https://api.abnt.it/sign-up?aff=PYta"],
-["🔦","聚光","https://ai.juguang.chat/sign-up?aff=qIaf"],
-["🌌","北执","https://beizhi.dedyn.io/sign-up?aff=GbgS"],
-["🔥","flux","https://free.camila.qzz.io/sign-up?aff=gDBx"],
-["🖋️","墨信","https://www.moxin.plus/sign-up?aff=gq10"],
-["🍮","布丁熊(签到：0.01-0.1)","https://ai.hyperx.one/sign-up?aff=7bG3"],
-["🐱","白柚猫(签到：0.01-0.1)","https://api.baiyounico.xyz/sign-up?aff=hWjd"],
-["🦫","卡皮巴拉","https://kapibala.asia/sign-up?aff=3IRz"],
-["🏝️","聚萌岛(签到：0.01-0.2)","https://jumengai.de5.net/sign-up?aff=oXpK"],
-["🛠️","GCmod","https://gcmod.bond/register?aff=NW0u"],
-["🎐","风绘(签到：0.3)","https://api.huidev.com/sign-up?aff=sysD"],
-["👑","超级至尊","https://cjzc.art/sign-up?aff=4YUg"],
-["🐾","喵喵的ai","https://v2.aicode2api.cc/register?aff=QF7EJ4S8EPX8"],
-["💫","hyx","https://hyxware.com/auth?mode=register&aff=kwOG"],
-["❤️","livelove(签到：0.1-0.5)","https://livelove.dev/register?aff=J498RPZQ59FL"],
-["🎲","VC(签到：0.01-1)","https://sub.vcnovb.cn/register?aff=XYZ32EQDF35P"],
-["🎃","nanke(签到：0.01-0.1，充值1/1)","https://nanke.pro/sign-up?aff=rRlp"],
-["❤️","初恋(签到：1-20，充值：1/100)","https://api.hicode.me/sign-up?aff=gbF3"],
-["🍡","model(签到：0.001-0.01，充值：1/1)","https://modelmq.top/sign-up?aff=W1wE"],
-["🌿","猫薄荷(签到：0.5-0.15，充值：1/10)","https://pr.ycore.buzz/sign-up?aff=AvTr"],
-["⚡","Node X(签到：0.1，充值1/1)","https://nodexapi.it.com/sign-up?aff=h9VY"],
-["❤️","love(签到：0.01-0.3)","https://loveapi.fun/register?aff=3Z74WRCVQB7Q"],
-["🐱","叽歪歪(签到：0.25-0.3)","https://open.jihh985.cc/register?aff=LGo4"],
-["🐟","哈吉鱼(签到：0.001-0.05)","https://hajimi.men/sign-up?aff=vZvM"],
-["🍬","砂糖","https://api.landamao.com/register?aff=kGHu"],
-["🌳","梧桐小苑(签到：0.01-0.2)","https://api.wtxiaoyuan.top/sign-up?aff=pH13"]
-];
+// ===== 数据区 =====
+var DATA = {
+  "no-gate": [
+    ["🐱","狸猫","签到：0.01-0.1","https://limao-api.com/sign-up?aff=YiSM"],
+    ["🐶","萨摩耶耶","进群签到","https://samoyeye.com/sign-up?aff=Yzn3"],
+    ["🍚","大米饭","","https://damifan.xyz/sign-up?aff=us58"],
+    ["🥥","银杏","","https://open.taikoapi.com/sign-up?aff=xyiK"],
+    ["🍵","茉莉冰茶","签到：0.01-0.1","https://www.molytea.ccwu.cc/sign-up?aff=Png8"],
+    ["💭","聚梦","签到：0.01-0.1","https://api.jumengai.net/sign-up?aff=Dvsn"],
+    ["🍰","舒芙蕾","签到：0.01-0.1","https://shufulei.net/register?aff=NU9u"],
+    ["🥤","橘子汽水","签到：0.01-0.1","https://juziqishui.net/register?aff=DlSo"],
+    ["☁️","织云","签到1-20，充值1/100","https://zhiyunapi.cc/register?aff=JODc"],
+    ["🍪","ksir","额度小于1可签到","https://ksir.fun/sign-up?aff=aE6N"],
+    ["🍡","lane","签到：0.01-0.4","https://laneai.dev/i/1d952553"],
+    ["🌱","新希望","签到：0.01-0.1","https://www.xinxiwang.org/pdcxg"],
+    ["🍮","piu 酱","签到：1","https://piu.cafe/sign-up?aff=z1Mx"],
+    ["🍗","大肘子","签到：0.01-0.1","https://api.dzzi.ai/register?aff=Th5Z"],
+    ["🍥","棉花","签到：0.001-0.1","https://api.cottonapi.cloud/sign-up?aff=4K0D"],
+    ["🍟","薯条","签到：0.015","https://leepdszz.top/sign-up?aff=GvmZ"],
+    ["🐚","回声","签到：0.01-0.02","https://echoapi.net/sign-up?aff=oWuv"],
+    ["🍔","大胃王","签到：0.01-0.1","https://bigeater.art/sign-up?aff=0t0U"],
+    ["✨","XEM","签到：0.01","https://ai.xem8k5.top/register?aff=UvzU"],
+    ["🌙","缘起","签到为白银代币：8-42","https://origin.nemodesk.top/sign-up?aff=Mvos"],
+    ["🍬","taicu","签到：0.01-0.1","https://taicu.vip/register?aff=r73q"],
+    ["🪨","石头","签到：0.01-0.1","https://stoneai.fun/sign-up?aff=Skci"],
+    ["⛄","润航算力","签到：0.01-0.2","https://raivip.com/register?aff=3itw"],
+    ["🐻","幸运熊","签到：0.01-0.3","https://lucky-bear.asia/sign-up?aff=07Q8"],
+    ["🈷️","悦阁","","https://cn.yuego.top/sign-up?aff=wIA2"],
+    ["🍌","bunana","","https://bananacode.online/sign-up?aff=SEd1"],
+    ["🎮","rplay","","https://rplay.cc/register?aff=C28q"],
+    ["🔥","遂人","","https://api.haokun.cc/register?aff=HvZ1"],
+    ["🎨","赛艺","","https://open.selart.cc/register?aff=DCSQ"],
+    ["🔑","灵钥","","https://ai.qqqpppl.dpdns.org/register?aff=ODzQ"],
+    ["➡️","向量","","https://api.relayrouter.ai/register?aff=K01v"],
+    ["🍩","mn","","https://www.mnapi.com/register?aff=Z0Ej"],
+    ["🍃","清风","","https://sllt.uk/register?aff=1HNR"],
+    ["📖","learn","","https://free.learn-ai.top/register?aff=xb8l"],
+    ["💬","TX","","https://ai.txcxgzs.com/register?aff=qj2l"],
+    ["🌌","北执","","https://beizhi.sylu.cc/sign-up?aff=GbgS"],
+    ["♾️","无限","","https://infai.cc/register?aff=XgKX"],
+    ["🤖","jarvis","","https://ai.ctacy.cc/register?aff=5Yqh"],
+    ["💡","思索","","https://newapi.sisuo.de/register?aff=NnFf"],
+    ["🏛️","柏拉图","","https://api.bltcy.ai/register?aff=33SZ125032"],
+    ["🪄","sp","","https://spritnest.com/register?aff=r2GB"],
+    ["🐾","可萌","","https://api456.me/register?aff=GBW0"],
+    ["🌀","sis","","https://api.sisyphusx.com/register?aff=8qXr"],
+    ["🍃","清风","","https://api.celestiai.xyz/register?aff=XgAn"],
+    ["💎","DGB","","https://freeapi.dgbmc.top/register?aff=bsbV"],
+    ["⭐","北极星","","https://api.beibeiai.top/register?aff=da63"],
+    ["🎂","52","","https://52mx.net/register?aff=oI93"],
+    ["🦸","super","","https://superapi.buzz/register?aff=DWyu"],
+    ["🪶","天絮","","https://chat-api4.087654.xyz/register?aff=EM2P"],
+    ["🏯","烟神殿","","https://yansd666.com/register?aff=05wC"],
+    ["💰","钱多多","","https://api2.aigcbest.top/register?aff=RmHS"],
+    ["🧩","简易","","https://jeniya.top/register?aff=ULAe"],
+    ["👾","GUYS","","https://www.guyscode.com/sign-up?aff=SoPg"],
+    ["💻","codzen","","https://llm-gateway.linkmnt.com/sign-up?aff=Badq"],
+    ["🌸","nianhua","","https://newapi.makelove.cloud/register?aff=X8Xn"],
+    ["🎯","choosec","","https://api.choosec.cn/register?aff=JRd6"],
+    ["🐣","PIPI","","https://cloudpipi.com/register?aff=ri97"],
+    ["🚪","Modelgate","","https://modelgate.app/register?aff=zf6O"],
+    ["📜","词元枢阁","","https://api.aisz.mom/sign-up?aff=5XfK"],
+    ["🔮","万象灵算","","https://wxls.ccwu.cc/sign-up?aff=dp0X"],
+    ["🍙","shiki","","http://156.238.251.242:3000/register?aff=5koB"],
+    ["🐟","哈吉鱼","","https://api.qwecc.icu/register?aff=rpZc"],
+    ["🦊","狐狐","","https://api3.neonfox.top/sign-up?aff=kZOh"],
+    ["🐈‍⬛","小黑","","https://api.xiaoheiapi.com/register?aff=DB71"],
+    ["👑","GPT666","","https://ai.gpt666claude.top/register?aff=84vX"],
+    ["🐉","dragon","签到：0.01-0.1","https://api.dragonrajai.online/sign-up?aff=xJaJ"],
+    ["✨","星芽","按消费阶梯签到","https://xingya.site/sign-up?aff=gklQ"],
+    ["💃","华尔兹","","https://www.huaerzi.online/register?aff=9sEq"],
+    ["🖤","noir","签到：0.01-0.3","https://noir.blacknoir.cn/sign-up?aff=KBRR"],
+    ["🍫","lmx","","https://newapi.lmx-cn.top/sign-up?aff=PLXD"],
+    ["☔","润航","","https://raivip.com/register?aff=3itw"],
+    ["🍭","gg27251","","https://gg27251.xyz/sign-up?aff=YrQT"],
+    ["☀️","sun","","https://newapi.chinahk.qzz.io/sign-up?aff=Q11C"],
+    ["🪐","Aether","","https://api.abnt.it/sign-up?aff=PYta"],
+    ["🔦","聚光","","https://ai.juguang.chat/sign-up?aff=qIaf"],
+    ["🌌","北执","","https://beizhi.dedyn.io/sign-up?aff=GbgS"],
+    ["🔥","flux","","https://free.camila.qzz.io/sign-up?aff=gDBx"],
+    ["🖋️","墨信","","https://www.moxin.plus/sign-up?aff=gq10"],
+    ["🍮","布丁熊","签到：0.01-0.1","https://ai.hyperx.one/sign-up?aff=7bG3"],
+    ["🐱","白柚猫","签到：0.01-0.1","https://api.baiyounico.xyz/sign-up?aff=hWjd"],
+    ["🦫","卡皮巴拉","","https://kapibala.asia/sign-up?aff=3IRz"],
+    ["🏝️","聚萌岛","签到：0.01-0.2","https://jumengai.de5.net/sign-up?aff=oXpK"],
+    ["🛠️","GCmod","","https://gcmod.bond/register?aff=NW0u"],
+    ["🎐","风绘","签到：0.3","https://api.huidev.com/sign-up?aff=sysD"],
+    ["👑","超级至尊","","https://cjzc.art/sign-up?aff=4YUg"],
+    ["🐾","喵喵的ai","","https://v2.aicode2api.cc/register?aff=QF7EJ4S8EPX8"],
+    ["💫","hyx","","https://hyxware.com/auth?mode=register&aff=kwOG"],
+    ["❤️","livelove","签到：0.1-0.5","https://livelove.dev/register?aff=J498RPZQ59FL"],
+    ["🎲","VC","签到：0.01-1","https://sub.vcnovb.cn/register?aff=XYZ32EQDF35P"],
+    ["🎃","nanke","签到：0.01-0.1，充值1/1","https://nanke.pro/sign-up?aff=rRlp"],
+    ["❤️","初恋","签到：1-20，充值：1/100","https://api.hicode.me/sign-up?aff=gbF3"],
+    ["🍡","model","签到：0.001-0.01，充值：1/1","https://modelmq.top/sign-up?aff=W1wE"],
+    ["🌿","猫薄荷","签到：0.5-0.15，充值：1/10","https://pr.ycore.buzz/sign-up?aff=AvTr"],
+    ["⚡","Node X","签到：0.1，充值1/1","https://nodexapi.it.com/sign-up?aff=h9VY"],
+    ["❤️","love","签到：0.01-0.3","https://loveapi.fun/register?aff=3Z74WRCVQB7Q"],
+    ["🐱","叽歪歪","签到：0.25-0.3","https://open.jihh985.cc/register?aff=LGo4"],
+    ["🐟","哈吉鱼","签到：0.001-0.05","https://hajimi.men/sign-up?aff=vZvM"],
+    ["🍬","砂糖","","https://api.landamao.com/register?aff=kGHu"],
+    ["🌳","梧桐小苑","签到：0.01-0.2","https://api.wtxiaoyuan.top/sign-up?aff=pH13"]
+  ],
+  "gate": [
+    ["🚢","晚晚舟","邀请10人/充值20解锁，签到：1","https://wanwanzhou.top/register?aff=EE6RFG5MQDEK"],
+    ["🫧","慧慧云","邀请5人解锁签到，签到：0.4-1","https://api.huihuiyun.top/register?aff=X56WM6L58XZZ"],
+    ["📅","星期五","充5元可囤签到，签到：0.1-0.4","https://api.fri5.top/sign-up?aff=pyAa"],
+    ["🐱","星猫","充1元解锁签到：0.01-0.5","https://xing.cat/register?aff=YMRNKJCPQBLX"],
+    ["⏳","jiushi玖时","充2元解锁签到，签到：0.01-0.2","https://api-cf.jiushi.xin/register?aff=ftPl"],
+    ["💰","克克","充钱+前日调用可签到","https://api.kekeaittt.com/sign-up?aff=cyWX"],
+    ["👑","prime","充值10解锁签到","https://www.primerelay.online/register?aff=KYEPDZW2FC5"],
+    ["📚","tale","充值30解锁签到","https://taleapi.asia/sign-up?aff=78PK"],
+    ["🗡️","剑阁","前日调用+充值可签到","https://www.jiangeyun.xyz/register?aff=YPEKPKDDR64S"],
+    ["🍻","神秘的酒馆","签到：0.01-1","https://hb.dockerspeeds.asia/sign-up?aff=CuMu"],
+    ["🍺","酒馆","充值10有签到","https://jiuguan.cloud/sign-up?aff=caAZ"]
+  ],
+  "prev": [
+    ["☁️","小流云","前日调用签到","https://ai.xlyun.pro/sign-up?aff=Ish2"],
+    ["🍶","酒栈","前日调用可签到","https://api.jiuzhan.top/sign-up?aff=coxD"],
+    ["🌙","月栖","前日调用可签到","https://yueqiai.top/sign-up?aff=iFP7"],
+    ["🥝","奇异果","前日调用可签到","https://api.qiyiguo.uk/sign-up?aff=pJNF"],
+    ["🐱","颠火喵","前日调用可签到","https://ai.dianhuomao.shop/sign-up?aff=O6Wl"],
+    ["🌧️","小雨","前日调用可签到","https://mixed.strai.life/sign-up?aff=AEGL"],
+    ["😴","好梦","前日调用签到","http://154.40.43.160:3000/register?aff=DVRz"],
+    ["🏠","宅恋","前日调用可签到","https://az.zlapi.pro/register?aff=vkRc"],
+    ["🧭","司空","前日有调用签到","https://bailan.sikong.chat/register?aff=Zcyn"],
+    ["🏝️","千岛","前日有调用签到","https://api2.qiandao.mom/sign-up?aff=rCoY"],
+    ["🍱","幸运午餐","前日有调用可签到","https://luckylunch.cc/register?aff=ApTu"],
+    ["💜","V²","前日调用可签到","https://api.ecmverve.buzz/register?aff=QqKw"],
+    ["🌳","Tree","vip可签到，已关闭注册，签到：0.1-0.4","https://api.treegpt.cc"],
+    ["☀️","蓝天","vip可签到","https://ai2.wasdxx.xyz/register?aff=7iKh"],
+    ["🥚","OVO","前日调用可签到","https://hk.ovoapi.cn/sign-up?aff=nHMq"],
+    ["🌸","芙卡","前200有签到，已无名额","https://api.fuka.win/sign-up?aff=NLuU"]
+  ],
+  "closed": [
+    ["🎈","eazy","","https://eazydata.org/sign-up?aff=TYTv"],
+    ["🌸","长春叙","最暂关签到，之前签到：0.1-0.4，充值1/1","https://changchunxu.xyz/sign-up?aff=U7V5"],
+    ["🍐","冻梨","","https://api.dongli.work/register?aff=032h"],
+    ["⏸️","flowbee","签到暂时关闭","https://flowbee.top/sign-up?aff=mYCG"],
+    ["🚫","Arpan","暂时取消签到","https://arpanet.icu/register?aff=DxFD"],
+    ["🧊","novai","不知道什么时候再开，签到：0.1-0.4","https://once.novai.su/sign-up?aff=NIgb"],
+    ["🛑","qiny","签到暂时取消","https://love.qinyan.icu/register?aff=eG8J"]
+  ],
+  "image": [
+["🍰","蛋糕","","https://dangao.iisbo.com/auth?invite=BJK2B4X7"],
+    ["🎨","克落德森","","https://pai.zaiduyu.top/#/auth?ref=B7D16B41B6BB"]
+  ],
+  "no-sign": [
+    ["⭐","星辰","","https://api1.apistar.com.cn/sign-up?aff=j0YG"],
+    ["🌸","一枝春","","https://yizhichun.online/register?aff=29SVLJ3SS5U2"],
+    ["🌵","aven","","https://aven.xingliu.shop/sign-up?aff=AgC4"],
+    ["🧬","emtf","","https://emtf.aipm9527.site/sign-up?aff=TZv4"],
+    ["🌾","满穗","","https://www.msuicode.com/sign-up?aff=ECYz"],
+    ["🎮","lingki","","https://lingkigame.info/sign-up?aff=tO5i"],
+    ["1️⃣","one","","https://oneai.cc/sign-up?aff=vol4"],
+    ["🎉","jixiang/即享","","https://jixiangai.xyz/sign-up?aff=FAWj"],
+    ["🌫️","空悲切","","https://api.kbq.de5.net/sign-up?aff=lhrm"],
+    ["🍊","甜橙派","","https://i.orangepie.org/sign-up?aff=i0Kp"],
+    ["🐘","ek8","","https://api.ekanw.com/sign-up?aff=jVxo"],
+    ["🍋","柠檬","","https://api.keeps.cc/register?aff=bxlV"],
+    ["💠","guicore","","https://guicore.top/sign-up?aff=8MHp"],
+    ["⚓","幸福港","","https://new.xfxai.top/register?aff=Rvt0"],
+    ["🐔","小鸡农场","","https://api.68886868.xyz/sign-up?aff=OBAM"],
+    ["🎲","16z","","https://api16z.com/sign-up?aff=ISiD"],
+    ["🍀","749","","https://749code.com/sign-up?aff=gI90"],
+    ["🏡","全村的","","https://new.tianluo.ccwu.cc/sign-up?aff=Zepy"],
+    ["☂️","youki","","https://newapi.youkies.space/register?aff=xmqF"],
+    ["🍊","橘子","","https://api.juziai.cc/sign-up?aff=4a7W"],
+    ["🍍","菠萝","","https://mjj.boluoapi.cn/register?aff=aQ51"],
+    ["🌊","sora","","https://api.usora.net/sign-up?aff=gliv"],
+    ["✨","星河","","https://ai.xingheai.cc/register?aff=uusM"],
+    ["💎","Jsaper","","https://api.yjs.im/sign-up?aff=MVFv"],
+    ["📖","信书","","https://api.astroflowing.com/sign-up?aff=rizi"],
+    ["🥰","蕾姆","","https://remu.chat/signup?ref=3523A49E"],
+    ["🎈","eazy","","https://eazydata.org/sign-up?aff=TYTv"],
+    ["6️⃣","six","","https://api.sixai.cc/sign-up?aff=hmx8"],
+    ["👌🏻","好朋友","","https://haopengyouapi.online/sign-up?aff=5zCz"],
+    ["❄️","空霜","","https://catcold.top/register?aff=LGZ7PUS3Q9D7"],
+    ["🎁","anan","","https://api.waianan.com/sign-up?aff=5vHf"],
+    ["🍚","芋头饭","","https://api.yutou.fun/sign-up?aff=FR0A"],
+    ["🍐","梨叙","","https://v-api.zeabur.app/register?aff=U0tm"],
+    ["🎭","小羊","","https://roleai.dx.com.ai/?ref=wNP3"],
+    ["🌲","Aven","","https://aven.xingliu.shop/sign-up?aff=AgC4"],
+    ["🥣","鸢尾","","https://irida.bid/sign-up?aff=3Ofy"],
+    ["🧀","芝士","","https://zh1shi.top/register?aff=4EDV4KEUDSHH"],
+    ["⭐","双子星","","https://www.onemodel8.com/register?invite=71875177"],
+    ["👼🏻","折袖","","https://77777777ai.com/register?aff=AXPDXLS6FX59"],
+    ["🐟","秋刀鱼","","https://qiudaoy.com/sign-up?aff=yEWK"]
+  ]
+};
 
-var GATE = [
-["🚢","晚晚舟(邀请10人/充值20解锁签到，签到：1)","https://wanwanzhou.top/register?aff=EE6RFG5MQDEK"],
-["🫧","慧慧云(邀请5人解锁签到，签到：0.4-1)","https://api.huihuiyun.top/register?aff=X56WM6L58XZZ"],
-["📅","星期五(充5元可囤签到，签到：0.1-0.4)","https://api.fri5.top/sign-up?aff=pyAa"],
-["🐱","星猫(充1元解锁签到：0.01-0.5)","https://xing.cat/register?aff=YMRNKJCPQBLX"],
-["⏳","jiushi玖时(充2元解锁签到，签到：0.01-0.2)","https://api-cf.jiushi.xin/register?aff=ftPl"],
-["💰","克克(充钱+前日调用可签到)","https://api.kekeaittt.com/sign-up?aff=cyWX"],
-["👑","prime(充值10解锁签到)","https://www.primerelay.online/register?aff=KYEPDZW2FC5"],
-["📚","tale(充值30解锁签到)","https://taleapi.asia/sign-up?aff=78PK"],
-["🗡️","剑阁（前日调用+充值可签到）","https://www.jiangeyun.xyz/register?aff=YPEKPKDDR64S"],
-["🍻","神秘的酒馆(签到：0.01-1)","https://hb.dockerspeeds.asia/sign-up?aff=CuMu"],
-["🍺","酒馆(充值10有签到)","https://jiuguan.cloud/sign-up?aff=caAZ"]
-];
+const contentContainer = document.getElementById('content-container');
+const navItems = document.querySelectorAll('.nav-item');
+const searchTip = document.getElementById('searchTip');
+let currentCategory = 'all';
 
-var PREV = [
-["☁️","小流云（前日调用签到）","https://ai.xlyun.pro/sign-up?aff=Ish2"],
-["🍶","酒栈(前日调用可签到)","https://api.jiuzhan.top/sign-up?aff=coxD"],
-["🌙","月栖(前日调用可签到)","https://yueqiai.top/sign-up?aff=iFP7"],
-["🥝","奇异果（前日调用可签到，签到网址为：https://api.qiyiguo.uk/wheel）","https://api.qiyiguo.uk/sign-up?aff=pJNF"],
-["🐱","颠火喵（前日调用可签到）","https://ai.dianhuomao.shop/sign-up?aff=O6Wl"],
-["🌧️","小雨(前日调用可签到)","https://mixed.strai.life/sign-up?aff=AEGL"],
-["😴","好梦（前日调用签到）","http://154.40.43.160:3000/register?aff=DVRz"],
-["🏠","宅恋（前日调用可签到）","https://az.zlapi.pro/register?aff=vkRc"],
-["🧭","司空（前日有调用签到）","https://bailan.sikong.chat/register?aff=Zcyn"],
-["🏝️","千岛（前日有调用签到）","https://api2.qiandao.mom/sign-up?aff=rCoY"],
-["🍱","幸运午餐（前日有调用可签到）","https://luckylunch.cc/register?aff=ApTu"],
-["💜","V²（前日调用可签到）","https://api.ecmverve.buzz/register?aff=QqKw"],
-["🌳","Tree（vip可签到，已关闭注册，可找我要邀请码，签到：0.1-0.4）","https://api.treegpt.cc"],
-["☀️","蓝天（vip可签到）","https://ai2.wasdxx.xyz/register?aff=7iKh"],
-["🥚","OVO((前日调用可签到)","https://hk.ovoapi.cn/sign-up?aff=nHMq"],
-["🌸","芙卡（前200有签到，已无名额）","https://api.fuka.win/sign-up?aff=NLuU"]
-];
-
-var CLOSED = [
-["🎈","eazy","https://eazydata.org/sign-up?aff=TYTv"],
-["🌸","长春叙(最暂关签到，之前签到：0.1-0.4，充值1/1)","https://changchunxu.xyz/sign-up?aff=U7V5"],
-["🍐","冻梨","https://api.dongli.work/register?aff=032h"],
-["⏸️","flowbee(签到暂时关闭)","https://flowbee.top/sign-up?aff=mYCG"],
-["🚫","Arpan(暂时取消签到，不知道后续会不会开)","https://arpanet.icu/register?aff=DxFD"],
-["🧊","novai(不知道什么时候再开，签到：0.1-0.4)","https://once.novai.su/sign-up?aff=NIgb"],
-["🛑","qiny(签到暂时取消，不知道后续开不开放)","https://love.qinyan.icu/register?aff=eG8J"]
-];
-
-var IMAGE = [
-["🍰","蛋糕","https://dangao.iisbo.com/auth?invite=BJK2B4X7"],
-["🎨","克落德森","https://pai.zaiduyu.top/#/auth?ref=B7D16B41B6BB"]
-];
-
-var NO_SIGN = [
-["⭐","星辰","https://api1.apistar.com.cn/sign-up?aff=j0YG"],
-["🌸","一枝春","https://yizhichun.online/register?aff=29SVLJ3SS5U2"],
-["🌵","aven","https://aven.xingliu.shop/sign-up?aff=AgC4"],
-["🧬","emtf","https://emtf.aipm9527.site/sign-up?aff=TZv4"],
-["🌾","满穗","https://www.msuicode.com/sign-up?aff=ECYz"],
-["🎮","lingki","https://lingkigame.info/sign-up?aff=tO5i"],
-["1️⃣","one","https://oneai.cc/sign-up?aff=vol4"],
-["🎉","jixiang/即享","https://jixiangai.xyz/sign-up?aff=FAWj"],
-["🌫️","空悲切","https://api.kbq.de5.net/sign-up?aff=lhrm"],
-["🍊","甜橙派","https://i.orangepie.org/sign-up?aff=i0Kp"],
-["🐘","ek8","https://api.ekanw.com/sign-up?aff=jVxo"],
-["🍋","柠檬","https://api.keeps.cc/register?aff=bxlV"],
-["💠","guicore","https://guicore.top/sign-up?aff=8MHp"],
-["⚓","幸福港","https://new.xfxai.top/register?aff=Rvt0"],
-["🐔","小鸡农场","https://api.68886868.xyz/sign-up?aff=OBAM"],
-["🎲","16z","https://api16z.com/sign-up?aff=ISiD"],
-["🍀","749","https://749code.com/sign-up?aff=gI90"],
-["🏡","全村的","https://new.tianluo.ccwu.cc/sign-up?aff=Zepy"],
-["☂️","youki","https://newapi.youkies.space/register?aff=xmqF"],
-["🍊","橘子","https://api.juziai.cc/sign-up?aff=4a7W"],
-["🍍","菠萝","https://mjj.boluoapi.cn/register?aff=aQ51"],
-["🌊","sora","https://api.usora.net/sign-up?aff=gliv"],
-["✨","星河","https://ai.xingheai.cc/register?aff=uusM"],
-["💎","Jsaper","https://api.yjs.im/sign-up?aff=MVFv"],
-["📖","信书","https://api.astroflowing.com/sign-up?aff=rizi"],
-["🥰","蕾姆","https://remu.chat/signup?ref=3523A49E"],
-["🎈","eazy","https://eazydata.org/sign-up?aff=TYTv"],
-["6️⃣","six","https://https://api.sixai.cc/sign-up?aff=hmx8"],
-["👌🏻","好朋友","https://haopengyouapi.online/sign-up?aff=5zCz"],
-["❄️","空霜","https://catcold.top/register?aff=LGZ7PUS3Q9D7"],
-["🎁","anan","https://api.waianan.com/sign-up?aff=5vHf"],
-["🍚","芋头饭","https://api.yutou.fun/sign-up?aff=FR0A"],
-["🍐","梨叙","https://v-api.zeabur.app/register?aff=U0tm"],
-["🎭","小羊","https://roleai.dx.com.ai/?ref=wNP3"],
-["🌲","Aven","https://aven.xingliu.shop/sign-up?aff=AgC4"],
-["🥣","鸢尾","https://irida.bid/sign-up?aff=3Ofy"],
-["🧀","芝士","https://zh1shi.top/register?aff=4EDV4KEUDSHH"],
-["⭐","双子星","https://www.onemodel8.com/register?invite=71875177"],
-["👼🏻","折袖","https://77777777ai.com/register?aff=AXPDXLS6FX59"],
-["🐟","秋刀鱼","https://qiudaoy.com/sign-up?aff=yEWK"]
-];
-
-// ===== 渲染 =====
-function renderList(data, containerId){
-  var html = "";
-  for(var i=0;i<data.length;i++){
-    var item = data[i];
-    html += '<div class="site-card">'
-          +   '<span class="icon">'+item[0]+'</span>'
-          +   '<div class="site-info">'
-          +     '<a href="'+item[2]+'" target="_blank" rel="noopener">'
-          +       '<span class="site-name">'+item[1]+'</span>'
-          +       '<span class="site-link">'+item[2]+'</span>'
-          +     '</a>'
-          +   '</div>'
-          + '</div>';
-  }
-  document.getElementById(containerId).innerHTML = html;
+function generateCard(item) {
+  const [emoji, name, desc, url] = item;
+  return `
+    <a class="site-card" href="${url}" target="_blank" rel="noopener noreferrer">
+      <div class="icon-wrap">${emoji}</div>
+      <div class="site-info">
+        <span class="site-name">${name}</span>
+        <span class="site-desc">${desc ? '（' + desc + '）' : '点击前往站点'}</span>
+      </div>
+      <div class="heart-icon"></div>
+    </a>
+  `;
 }
-renderList(NO_GATE, "listNoGate");
-renderList(GATE, "listGate");
-renderList(PREV, "listPrev");
-renderList(CLOSED, "listClosed");
-renderList(IMAGE, "listImage");
-renderList(NO_SIGN, "listNoSign");
 
-document.getElementById("badgeNo").textContent = NO_GATE.length;
-document.getElementById("badgeGate").textContent = GATE.length;
-document.getElementById("badgePrev").textContent = PREV.length;
-document.getElementById("badgeClosed").textContent = CLOSED.length;
-document.getElementById("badgeImage").textContent = IMAGE.length;
-document.getElementById("badgeNoSign").textContent = NO_SIGN.length;
+function renderList(category, keyword = '') {
+  contentContainer.innerHTML = '';
+  let html = '';
+  let count = 0;
 
-document.getElementById("statAll").textContent =
-  NO_GATE.length + GATE.length + PREV.length + CLOSED.length + IMAGE.length + NO_SIGN.length;
-
-// ===== 公告栏 =====
-(function setupAnnouncement(){
-  var annBtn = document.getElementById('announcementBtn');
-  var annContent = document.getElementById('announcementContent');
-  if(!annBtn || !annContent) return;
-  annBtn.addEventListener('click', function(){
-    annContent.classList.toggle('show');
-    annBtn.classList.toggle('active');
-  });
-})();
-
-// ===== 搜索栏 =====
-(function setupSearch(){
-  var searchInput = document.getElementById('searchInput');
-  var searchTip = document.getElementById('searchTip');
-  if(!searchInput) return;
-
-  var groups = document.querySelectorAll('details.group');
-
-  // 记录初始展开状态，清空搜索时恢复
-  groups.forEach(function(g){
-    g.dataset.initOpen = g.open ? '1' : '0';
-  });
-
-  function applySearch(){
-    var keyword = searchInput.value.toLowerCase().trim();
-    var totalVisible = 0;
-
-    groups.forEach(function(g){
-      var cards = g.querySelectorAll('.site-card');
-      var visible = 0;
-
-      cards.forEach(function(card){
-        if(!keyword || card.textContent.toLowerCase().indexOf(keyword) !== -1){
-          card.style.display = '';
-          visible++;
-        }else{
-          card.style.display = 'none';
+  if (keyword) {
+    for (let key in DATA) {
+      DATA[key].forEach(item => {
+        const text = item[1].toLowerCase() + item[2].toLowerCase();
+        if (text.includes(keyword)) {
+          html += generateCard(item);
+          count++;
         }
       });
-
-      if(!keyword){
-        g.style.display = '';
-        g.open = g.dataset.initOpen === '1';
-      }else{
-        if(visible > 0){
-          g.style.display = '';
-          g.open = true;
-          totalVisible += visible;
-        }else{
-          g.style.display = 'none';
-        }
-      }
-    });
-
-    if(keyword){
-      searchTip.style.display = totalVisible > 0 ? 'none' : 'block';
-    }else{
-      searchTip.style.display = 'none';
     }
+  } else {
+    const listData = category === 'all' 
+      ? Object.values(DATA).flat() 
+      : DATA[category];
+      
+    listData.forEach(item => {
+      html += generateCard(item);
+      count++;
+    });
   }
 
-  searchInput.addEventListener('input', applySearch);
-})();
+  contentContainer.innerHTML = html;
+  searchTip.style.display = count === 0 ? 'block' : 'none';
+}
+
+renderList('all');
+
+function toggleNotice() {
+  const section = document.getElementById('noticeSection');
+  const arrow = document.getElementById('noticeArrow');
+  const isShow = section.classList.toggle('show');
+  arrow.style.transform = isShow ? 'rotate(180deg)' : 'rotate(0deg)';
+}
+
+navItems.forEach(item => {
+  item.addEventListener('click', function() {
+    document.getElementById('searchInput').value = '';
+    navItems.forEach(nav => nav.classList.remove('active'));
+    this.classList.add('active');
+    currentCategory = this.dataset.category;
+    renderList(currentCategory);
+  });
+});
+
+document.getElementById('searchInput').addEventListener('input', function(e) {
+  const keyword = e.target.value.toLowerCase().trim();
+  if (keyword) {
+    navItems.forEach(nav => nav.classList.remove('active'));
+    renderList(currentCategory, keyword);
+  } else {
+    navItems.forEach(nav => {
+      if(nav.dataset.category === currentCategory) nav.classList.add('active');
+    });
+    renderList(currentCategory);
+  }
+});
 </script>
 </body>
 </html>
