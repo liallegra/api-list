@@ -141,17 +141,12 @@ body {
 <div class="bg-orb orb-3"></div>
 
 <div class="app-container">
-<!-- 头部与公告切换 -->
-<div class="header-panel glass-panel" onclick="toggleNotice()">
-  <div class="avatar">
-    <!-- 已经替换为你找豆包画的蓝色猫猫头像 -->
-    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VfWWbsEl8oTV2kxCcwFcMBzmn4g" alt="蓝色猫猫动漫头像">
-  </div>
-  <div class="header-info">
-    <h1>api合集</h1>
-    <p>点击展开 / 收起公告板 <span class="arrow-icon" id="noticeArrow">▼</span></p>
-  </div>
-</div>
+  <!-- 头部与公告切换 -->
+  <div class="header-panel glass-panel" onclick="toggleNotice()">
+    <div class="avatar">
+      <!-- 这里直接内置了一个 SVG 动漫猫咪头像，不需要外链图片 -->
+      <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Cdefs%3E%3ClinearGradient%20id='bg'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23e6f2f9'/%3E%3Cstop%20offset='1'%20stop-color='%23b8d8f0'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='fur'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23ffffff'/%3E%3Cstop%20offset='1'%20stop-color='%23eef4f9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx='50'%20cy='50'%20r='50'%20fill='url(%23bg)'/%3E%3Cpath%20d='M25,40%20L30,15%20L45,30%20Z'%20fill='url(%23fur)'%20stroke='%23d0e6f5'%20stroke-width='2'%20stroke-linejoin='round'/%3E%3Cpath%20d='M30,35%20L32,22%20L40,30%20Z'%20fill='%23ffb7c5'/%3E%3Cpath%20d='M75,40%20L70,15%20L55,30%20Z'%20fill='url(%23fur)'%20stroke='%23d0e6f5'%20stroke-width='2'%20stroke-linejoin='round'/%3E%3Cpath%20d='M70,35%20L68,22%20L60,30%20Z'%20fill='%23ffb7c5'/%3E%3Cellipse%20cx='50'%20cy='55'%20rx='32'%20ry='26'%20fill='url(%23fur)'%20stroke='%23d0e6f5'%20stroke-width='2'/%3E%3Cellipse%20cx='35'%20cy='52'%20rx='8'%20ry='11'%20fill='%234a7ab5'/%3E%3Cellipse%20cx='65'%20cy='52'%20rx='8'%20ry='11'%20fill='%234a7ab5'/%3E%3Cellipse%20cx='35'%20cy='54'%20rx='4'%20ry='7'%20fill='%232a3f54'/%3E%3Cellipse%20cx='65'%20cy='54'%20rx='4'%20ry='7'%20fill='%232a3f54'/%3E%3Ccircle%20cx='38'%20cy='48'%20r='3'%20fill='%23ffffff'/%3E%3Ccircle%20cx='33'%20cy='56'%20r='1.5'%20fill='%23ffffff'/%3E%3Ccircle%20cx='68'%20cy='48'%20r='3'%20fill='%23ffffff'/%3E%3Ccircle%20cx='63'%20cy='56'%20r='1.5'%20fill='%23ffffff'/%3E%3Cellipse%20cx='25'%20cy='62'%20rx='6'%20ry='4'%20fill='%23ffb7c5'%20opacity='0.6'/%3E%3Cellipse%20cx='75'%20cy='62'%20rx='6'%20ry='4'%20fill='%23ffb7c5'%20opacity='0.6'/%3E%3Cpath%20d='M48,60%20L52,60%20L50,63%20Z'%20fill='%23ffb7c5'/%3E%3Cpath%20d='M45,65%20Q50,70%2050,63%20Q50,70%2055,65'%20fill='none'%20stroke='%232a3f54'%20stroke-width='1.5'%20stroke-linecap='round'/%3E%3Cpath%20d='M20,55%20L10,53%20M20,60%20L10,60%20M80,55%20L90,53%20M80,60%20L90,60'%20fill='none'%20stroke='%23d0e6f5'%20stroke-width='1.5'%20stroke-linecap='round'/%3E%3Cpath%20d='M42,25%20Q35,15%2045,20%20Q40,25%2042,25%20Z'%20fill='%23ff7ba9'/%3E%3Cpath%20d='M45,25%20Q55,15%2055,20%20Q50,25%2045,25%20Z'%20fill='%23ff7ba9'/%3E%3Ccircle%20cx='45'%20cy='22'%20r='3'%20fill='%23ff4a8a'/%3E%3C/svg%3E" alt="动漫猫咪头像" id="avatarImg">
+    </div>
     <div class="header-info">
       <h1>api合集</h1>
       <p>点击展开 / 收起公告板 <span class="arrow-icon" id="noticeArrow">▼</span></p>
@@ -191,12 +186,12 @@ body {
 
 <script>
 // ===== 数据区 =====
-  var DATA = {
+var DATA = {
   "no-gate": [
     ["🐱","狸猫","签到：0.01-0.1","https://limao-api.com/sign-up?aff=YiSM"],
-    ["🐶","萨摩耶耶","签到：0.01-0.2","https://samoyeye.com/sign-up?aff=Yzn3"],
-    ["🍚","大米饭","签到：0.01-0.3","https://damifan.xyz/sign-up?aff=us58"],
-    ["🥥","银杏","签到：0.01-0.5","https://open.taikoapi.com/sign-up?aff=xyiK"],
+    ["🐶","萨摩耶耶","进群签到","https://samoyeye.com/sign-up?aff=Yzn3"],
+    ["🍚","大米饭","","https://damifan.xyz/sign-up?aff=us58"],
+    ["🥥","银杏","","https://open.taikoapi.com/sign-up?aff=xyiK"],
     ["🍵","茉莉冰茶","签到：0.01-0.1","https://www.molytea.ccwu.cc/sign-up?aff=Png8"],
     ["💭","聚梦","签到：0.01-0.1","https://api.jumengai.net/sign-up?aff=Dvsn"],
     ["🍰","舒芙蕾","签到：0.01-0.1","https://shufulei.net/register?aff=NU9u"],
@@ -217,6 +212,8 @@ body {
     ["🪨","石头","签到：0.01-0.1","https://stoneai.fun/sign-up?aff=Skci"],
     ["⛄","润航算力","签到：0.01-0.2","https://raivip.com/register?aff=3itw"],
     ["🐻","幸运熊","签到：0.01-0.3","https://lucky-bear.asia/sign-up?aff=07Q8"],
+    ["🈷️","悦阁","","https://cn.yuego.top/sign-up?aff=wIA2"],
+    ["🍌","bunana","","https://bananacode.online/sign-up?aff=SEd1"],
     ["🎮","rplay","","https://rplay.cc/register?aff=C28q"],
     ["🔥","遂人","","https://api.haokun.cc/register?aff=HvZ1"],
     ["🎨","赛艺","","https://open.selart.cc/register?aff=DCSQ"],
@@ -262,6 +259,7 @@ body {
     ["🖤","noir","签到：0.01-0.3","https://noir.blacknoir.cn/sign-up?aff=KBRR"],
     ["🍫","lmx","","https://newapi.lmx-cn.top/sign-up?aff=PLXD"],
     ["☔","润航","","https://raivip.com/register?aff=3itw"],
+    ["🍭","gg27251","","https://gg27251.xyz/sign-up?aff=YrQT"],
     ["☀️","sun","","https://newapi.chinahk.qzz.io/sign-up?aff=Q11C"],
     ["🪐","Aether","","https://api.abnt.it/sign-up?aff=PYta"],
     ["🔦","聚光","","https://ai.juguang.chat/sign-up?aff=qIaf"],
@@ -300,6 +298,8 @@ body {
     ["🌳","梧桐小苑","签到：0.01-0.2","https://api.wtxiaoyuan.top/sign-up?aff=pH13"]
   ],
   "gate": [
+    ["🚢","晚晚舟","邀请10人/充值20解锁，签到：1","https://wanwanzhou.top/register?aff=EE6RFG5MQDEK"],
+    ["🫧","慧慧云","邀请5人解锁签到，签到：0.4-1","https://api.huihuiyun.top/register?aff=X56WM6L58XZZ"],
     ["📅","星期五","充5元可囤签到，签到：0.1-0.4","https://api.fri5.top/sign-up?aff=pyAa"],
     ["🐱","星猫","充1元解锁签到：0.01-0.5","https://xing.cat/register?aff=YMRNKJCPQBLX"],
     ["⏳","jiushi玖时","充2元解锁签到，签到：0.01-0.2","https://api-cf.jiushi.xin/register?aff=ftPl"],
@@ -383,9 +383,9 @@ body {
     ["👼🏻","折袖","","https://77777777ai.com/register?aff=AXPDXLS6FX59"],
     ["🐟","秋刀鱼","","https://qiudaoy.com/sign-up?aff=yEWK"]
   ]
-    };
-
-const contentContainer = document.getElementById('content-container');
+};
+  
+  const contentContainer = document.getElementById('content-container');
 const navItems = document.querySelectorAll('.nav-item');
 const searchTip = document.getElementById('searchTip');
 let currentCategory = 'all';
