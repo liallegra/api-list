@@ -152,6 +152,12 @@ body {
     <p>点击展开 / 收起公告板 <span class="arrow-icon" id="noticeArrow">▼</span></p>
   </div>
 </div>
+    <div class="header-info">
+      <h1>api合集</h1>
+      <p>点击展开 / 收起公告板 <span class="arrow-icon" id="noticeArrow">▼</span></p>
+    </div>
+  </div>
+
   <div class="notice-section" id="noticeSection">
     <div class="notice-card glass-panel">
       📢 <b>欢迎来到 API 站点合集！</b><br>
@@ -182,19 +188,19 @@ body {
   <div id="content-container"></div>
 
 </div>
+
 <script>
 // ===== 数据区 =====
-var DATA = {
+  var DATA = {
   "no-gate": [
     ["🐱","狸猫","签到：0.01-0.1","https://limao-api.com/sign-up?aff=YiSM"],
-    ["🐶","萨摩耶耶","签到：0.01-0.1","https://samoyeye.com/sign-up?aff=Yzn3"],
-    ["🍚","大米饭","签到：0.01-0.1","","https://damifan.xyz/sign-up?aff=us58"],
-    ["🥥","银杏","签到：0.01-0.1","","https://open.taikoapi.com/sign-up?aff=xyiK"],
+    ["🐶","萨摩耶耶","签到：0.01-0.2","https://samoyeye.com/sign-up?aff=Yzn3"],
+    ["🍚","大米饭","签到：0.01-0.3","https://damifan.xyz/sign-up?aff=us58"],
+    ["🥥","银杏","签到：0.01-0.5","https://open.taikoapi.com/sign-up?aff=xyiK"],
     ["🍵","茉莉冰茶","签到：0.01-0.1","https://www.molytea.ccwu.cc/sign-up?aff=Png8"],
     ["💭","聚梦","签到：0.01-0.1","https://api.jumengai.net/sign-up?aff=Dvsn"],
     ["🍰","舒芙蕾","签到：0.01-0.1","https://shufulei.net/register?aff=NU9u"],
     ["🥤","橘子汽水","签到：0.01-0.1","https://juziqishui.net/register?aff=DlSo"],
-    ["🫘","南北绿豆","签到：0.2/0.3/0.5",","https://98ntl.com/sign-up?aff=Lkz0"],
     ["☁️","织云","签到1-20，充值1/100","https://zhiyunapi.cc/register?aff=JODc"],
     ["🍪","ksir","额度小于1可签到","https://ksir.fun/sign-up?aff=aE6N"],
     ["🍡","lane","签到：0.01-0.4","https://laneai.dev/i/1d952553"],
@@ -204,7 +210,6 @@ var DATA = {
     ["🍥","棉花","签到：0.001-0.1","https://api.cottonapi.cloud/sign-up?aff=4K0D"],
     ["🍟","薯条","签到：0.015","https://leepdszz.top/sign-up?aff=GvmZ"],
     ["🐚","回声","签到：0.01-0.02","https://echoapi.net/sign-up?aff=oWuv"],
-    ["🍋","柠檬","签到：0.1-0.5",","https://new.lemonapi.site/sign-up?aff=l6IC"],
     ["🍔","大胃王","签到：0.01-0.1","https://bigeater.art/sign-up?aff=0t0U"],
     ["✨","XEM","签到：0.01","https://ai.xem8k5.top/register?aff=UvzU"],
     ["🌙","缘起","签到为白银代币：8-42","https://origin.nemodesk.top/sign-up?aff=Mvos"],
@@ -212,8 +217,6 @@ var DATA = {
     ["🪨","石头","签到：0.01-0.1","https://stoneai.fun/sign-up?aff=Skci"],
     ["⛄","润航算力","签到：0.01-0.2","https://raivip.com/register?aff=3itw"],
     ["🐻","幸运熊","签到：0.01-0.3","https://lucky-bear.asia/sign-up?aff=07Q8"],
-    ["🈷️","悦阁","","https://cn.yuego.top/sign-up?aff=wIA2"],
-    ["🍌","bunana","","https://bananacode.online/sign-up?aff=SEd1"],
     ["🎮","rplay","","https://rplay.cc/register?aff=C28q"],
     ["🔥","遂人","","https://api.haokun.cc/register?aff=HvZ1"],
     ["🎨","赛艺","","https://open.selart.cc/register?aff=DCSQ"],
@@ -258,6 +261,7 @@ var DATA = {
     ["💃","华尔兹","","https://www.huaerzi.online/register?aff=9sEq"],
     ["🖤","noir","签到：0.01-0.3","https://noir.blacknoir.cn/sign-up?aff=KBRR"],
     ["🍫","lmx","","https://newapi.lmx-cn.top/sign-up?aff=PLXD"],
+    ["☔","润航","","https://raivip.com/register?aff=3itw"],
     ["☀️","sun","","https://newapi.chinahk.qzz.io/sign-up?aff=Q11C"],
     ["🪐","Aether","","https://api.abnt.it/sign-up?aff=PYta"],
     ["🔦","聚光","","https://ai.juguang.chat/sign-up?aff=qIaf"],
@@ -282,14 +286,17 @@ var DATA = {
     ["⚡","Node X","签到：0.1，充值1/1","https://nodexapi.it.com/sign-up?aff=h9VY"],
     ["❤️","love","签到：0.01-0.3","https://loveapi.fun/register?aff=3Z74WRCVQB7Q"],
     ["🐱","叽歪歪","签到：0.25-0.3","https://open.jihh985.cc/register?aff=LGo4"],
-    ["🌹","语渡","签到：0.2-0.4，充值：1/10","https://yuduapi.com/sign-up?aff=QAHO"],
-    ["🌻","拥抱盒","签到：0.1-3，充值：1/10","https://hugbox.top/sign-up?aff=4MTv"],
-    ["🐟","哈吉米","签到：0.001-0.05","https://hajimi.men/sign-up?aff=vZvM"],
-    ["❤️","艾莉丝","签到：0.01-0.3","https://api.ailisi.uk/sign-up?aff=YCQA
+    ["🐟","哈吉鱼","签到：0.001-0.05","https://hajimi.men/sign-up?aff=vZvM"],
     ["🍬","砂糖","","https://api.landamao.com/register?aff=kGHu"],
-    ["🕰️","timo","","https://api.timoapi.com/sign-up?invite=IZwhfZXOQIBT"],
-    ["🌷","she","签到：0.1-0.5","https://www.sheapi.top/sign-up?aff=JiI5"],
-    ["🌱","星芽","","https://xingya.site/sign-up?aff=gklQ"],
+    ["🍇","绯红酒馆","签到：0.01","https://redwinexmjiang.xyz/sign-up?aff=AJwj"],
+    ["🍌","bunana","签到：0.01-0.3","https://bananacode.online/sign-up?aff=SEd1"],
+    ["🏵️","悦阁","签到：0.01-0.3","https://cjzc.art/sign-up?aff=4YUg"],
+    ["🍬","砂糖","签到：0.01-0.3","https://api.landamao.com/register?aff=kGHu"],
+    ["🍋","柠檬","签到：0.01-0.3","https://new.lemonapi.site/sign-up?aff=l6IC"],
+    ["👑","timo","签到：0.01-0.3","https://api.timoapi.com/sign-up?invite=IZwhfZXOQIBT"],
+    ["👐🏻","拥抱盒","签到：1-3,充值：1/10","https://hugbox.top/sign-up?aff=4MTv"],
+    ["🍓","艾莉丝","签到：0.01-0.3","https://api.ailisi.uk/sign-up?aff=YCQA"],
+    ["🐟","语渡","签到：0.01-0.3","https://yuduapi.com/sign-up?aff=QAHO"],
     ["🌳","梧桐小苑","签到：0.01-0.2","https://api.wtxiaoyuan.top/sign-up?aff=pH13"]
   ],
   "gate": [
@@ -325,7 +332,6 @@ var DATA = {
     ["🎈","eazy","","https://eazydata.org/sign-up?aff=TYTv"],
     ["🌸","长春叙","最暂关签到，之前签到：0.1-0.4，充值1/1","https://changchunxu.xyz/sign-up?aff=U7V5"],
     ["🍐","冻梨","","https://api.dongli.work/register?aff=032h"],
-    ["🍁","折光","","https://zheguang.top/register?aff=5FABXZKW86EN"],
     ["⏸️","flowbee","签到暂时关闭","https://flowbee.top/sign-up?aff=mYCG"],
     ["🚫","Arpan","暂时取消签到","https://arpanet.icu/register?aff=DxFD"],
     ["🧊","novai","不知道什么时候再开，签到：0.1-0.4","https://once.novai.su/sign-up?aff=NIgb"],
@@ -377,7 +383,7 @@ var DATA = {
     ["👼🏻","折袖","","https://77777777ai.com/register?aff=AXPDXLS6FX59"],
     ["🐟","秋刀鱼","","https://qiudaoy.com/sign-up?aff=yEWK"]
   ]
-};
+    };
 
 const contentContainer = document.getElementById('content-container');
 const navItems = document.querySelectorAll('.nav-item');
